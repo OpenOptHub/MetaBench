@@ -1,0 +1,27 @@
+# HPC baseline for CPython 3.12. The local website server uses the standard library.
+# Benchmark libraries and dependencies used directly by the runner.
+mealpy==3.1.0
+opfunu==1.2.0
+numpy==1.26.0
+scipy==1.16.3
+packaging==26.3
+
+# Resolved runtime dependencies of the benchmark libraries.
+certifi==2026.7.22
+charset-normalizer==3.5.1
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.63.0
+idna==3.19
+kiwisolver==1.5.0
+matplotlib==3.11.1
+pandas==2.1.4
+pillow==12.3.0
+pyparsing==3.3.2
+python-dateutil==2.9.0.post0
+pytz==2026.5
+requests==2.34.2
+six==1.17.0
+tqdm==4.70.0
+tzdata==2026.5
+urllib3==2.7.0
