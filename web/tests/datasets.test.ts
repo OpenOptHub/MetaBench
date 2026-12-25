@@ -107,8 +107,8 @@ describe('dynamic filters and URL state', () => {
     const changed = updateQuery(old, { group: [], algorithm: ['mealpy.A', 'mealpy.B'], population: 30 });
     expect(subset(['old'], changed, 'group')).toEqual([]);
     expect(subset(['mealpy.A', 'mealpy.B'], changed, 'algorithm')).toEqual(['mealpy.A', 'mealpy.B']);
-    expect(withQuery('/MetaBench/metabench/compare/', { release: 'pilot-002', algorithm: ['A', 'B'] }))
-      .toBe('/MetaBench/metabench/compare/?release=pilot-002&algorithm=A&algorithm=B');
+    expect(withQuery('/MetaBench/compare/', { release: 'pilot-002', algorithm: ['A', 'B'] }))
+      .toBe('/MetaBench/compare/?release=pilot-002&algorithm=A&algorithm=B');
     expect(old.get('group')).toBe('old');
   });
 });

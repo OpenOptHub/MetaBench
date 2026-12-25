@@ -1,6 +1,6 @@
 ---
-import Workspace from '../../../layouts/Workspace.astro';
-import Catalogs from '../../../components/research/Catalogs';
+import Workspace from '../../layouts/Workspace.astro';
+import Catalogs from '../../components/research/Catalogs';
 ---
 <Workspace title="Algorithm catalog" description="Browse MEALPY implementations, their compatible populations, and the parameters recorded in each release.">
   <Catalogs client:load kind="algorithms" />

@@ -1,4 +1,4 @@
-"""Build the OpenOptHub website with its locked Astro toolchain."""
+"""Build the MetaBench website with its locked Astro toolchain."""
 
 import argparse
 import os

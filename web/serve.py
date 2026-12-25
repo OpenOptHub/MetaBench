@@ -1,4 +1,4 @@
-"""Serve the built OpenOptHub website and published dataset files over HTTP."""
+"""Serve the built MetaBench website and published dataset files over HTTP."""
 
 import argparse
 from functools import partial

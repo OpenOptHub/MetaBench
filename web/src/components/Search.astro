@@ -1,11 +1,9 @@
 ---
 import Icon from './Icon.astro';
-import { mainNav, projectNav, route } from '../lib/site';
-const pages = [
-  { title: 'OpenOptHub', href: route(), kind: 'Page' },
-  ...mainNav.map(page => ({ ...page, kind: 'Page' })),
-  ...projectNav.map(({ title, href }) => ({ title: title === 'Overview' ? 'MetaBench' : title, href, kind: 'MetaBench' })),
-];
+import { project, projectNav } from '../lib/site';
+const pages = projectNav.map(({ title, path }) => ({
+  title, href: project(path), kind: 'Page', terms: 'MetaBench' + (title === 'Docs' ? ' documentation citation' : ''),
+}));
 ---
 <button class="nav-search" type="button" data-search-open aria-keyshortcuts="Control+k Meta+k">
   <Icon name="search" size={17} /><span class="nav-search-label">Search</span><kbd aria-hidden="true">⌘ K</kbd>
@@ -13,7 +11,7 @@ const pages = [
 <dialog id="site-search" aria-labelledby="search-title" data-pages={JSON.stringify(pages)}>
   <form method="dialog" class="search-dialog-head">
     <Icon name="search" />
-    <h2 class="sr-only" id="search-title">Search OpenOptHub</h2>
+    <h2 class="sr-only" id="search-title">Search MetaBench</h2>
     <input id="site-search-query" type="search" aria-label="Search pages, datasets, and algorithms" placeholder="Search pages, datasets, algorithms…" autocomplete="off" />
     <button class="icon-button" aria-label="Close search"><Icon name="x" /></button>
   </form>

@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { organization, project, projectNav } from '../lib/site';
+
+export const getStaticPaths = (() => [
+  ...projectNav.map(({ path, title }) => ({
+    params: { legacy: ('metabench/' + path).slice(0, -1) },
+    props: { href: project(path), title },
+  })),
+  ...['projects', 'about', 'contribute'].map(path => ({
+    params: { legacy: path },
+    props: { href: new URL(path + '/', organization).href, title: 'OpenOptHub' },
+  })),
+]) satisfies GetStaticPaths;
+
+const { href, title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title} has moved</title>
+    <link rel="canonical" href={new URL(href, Astro.site)} />
+  </head>
+  <body>
+    <p>This page has moved. <a id="destination" href={href}>Continue to {title}</a>.</p>
+    <script>
+      const link = document.querySelector<HTMLAnchorElement>('#destination');
+      if (link) {
+        const destination = new URL(link.href);
+        destination.search = location.search;
+        destination.hash = location.hash;
+        location.replace(destination);
+      }
+    </script>
+  </body>
+</html>

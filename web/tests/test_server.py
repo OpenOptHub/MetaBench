@@ -34,9 +34,9 @@ def check_server(data_root):
                 return response, body
 
             try:
-                assert b"OpenOptHub" in request("/")[1]
+                assert b">MetaBench</h1>" in request("/")[1]
                 assert json.loads(request("/healthz")[1])["status"] == "ok"
-                assert b"Leaderboard" in request("/metabench/leaderboard/")[1]
+                assert b"Leaderboard" in request("/leaderboard/")[1]
                 catalog, body = request("/data/releases.json?refresh=1")
                 assert json.loads(body)["latest"] == "pilot-002"
                 assert catalog.getheader("Cache-Control") == "no-cache"

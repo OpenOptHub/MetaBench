@@ -1,9 +1,9 @@
 ---
-import Site from '../../../layouts/Site.astro';
-import { project, repository } from '../../../lib/site';
+import Site from '../../layouts/Site.astro';
+import { project, repository } from '../../lib/site';
 const citation = '@misc{metabench,\n  title = {MetaBench: Open Benchmarking for Metaheuristic Optimization},\n  author = {{OpenOptHub}},\n  url = {' + repository + '},\n  note = {Dataset release: replace with the release identifier used}\n}';
 ---
-<Site title="Documentation" label="Documentation" section="metabench" description="Find, cite, and reproduce MetaBench datasets. Learn how to read release files and validate an export.">
+<Site title="Documentation" description="Find, cite, and reproduce MetaBench datasets. Learn how to read release files and validate an export.">
   <header class="shell page-intro"><h1>Documentation</h1><p>Download, verify, cite, and reproduce a MetaBench release.</p></header>
   <div class="shell content-grid section first-section">
     <article class="prose">

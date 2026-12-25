@@ -1,14 +1,14 @@
 ---
-import Site from '../../../layouts/Site.astro';
-import { project, repository } from '../../../lib/site';
-import policies from '../../../../../hpc/protocols.json';
+import Site from '../../layouts/Site.astro';
+import { project, repository } from '../../lib/site';
+import policies from '../../../../hpc/protocols.json';
 const links = [
   ['scope', 'Scope'], ['protocols', 'Experimental protocols'], ['evaluation', 'FE and termination'],
   ['metrics', 'Metrics and eligibility'], ['ranking', 'Ranking and statistics'], ['identity', 'Identity and reproducibility'],
   ['limitations', 'Limitations'],
 ];
 ---
-<Site title="Methodology" label="Methodology" section="metabench" description="MetaBench scope, evaluation budgets, ranking methods, statistical assumptions, and release reproducibility.">
+<Site title="Methodology" description="MetaBench scope, evaluation budgets, ranking methods, statistical assumptions, and release reproducibility.">
   <header class="shell page-intro"><h1>Methodology</h1><p>The experimental design, evaluation rules, and scientific assumptions behind published MetaBench data.</p></header>
   <div class="shell content-grid section first-section">
     <article class="prose">

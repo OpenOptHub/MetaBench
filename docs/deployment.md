@@ -1,4 +1,4 @@
-# Deploy OpenOptHub on GitHub Pages
+# Deploy MetaBench on GitHub Pages
 
 ## Enable Pages
 
@@ -6,7 +6,7 @@
 2. Push the changes to the default branch, or manually run **Deploy GitHub Pages** from **Actions** on that branch. The current workflow watches `main`.
 3. Review the build and deployment jobs, then open the environment URL. Verify a nested workspace and switch pilot releases.
 
-The workflow uses `configure-pages` to derive the canonical origin and base path. An organization root site can serve `https://openopthub.github.io/metabench/`. A site hosted by the `MetaBench` repository has an organization homepage at `https://openopthub.github.io/MetaBench/` and the research workspace at `https://openopthub.github.io/MetaBench/metabench/`.
+The workflow uses `configure-pages` to derive the canonical origin and base path. The `MetaBench` repository serves the benchmark dashboard at `https://openopthub.github.io/MetaBench/` and workspace pages such as `https://openopthub.github.io/MetaBench/leaderboard/`. The organization site is hosted separately at `https://openopthub.github.io/`. Old links under `/MetaBench/metabench/` redirect to the corresponding workspace and retain query parameters and fragments.
 
 The build uploads only `web/dist/`, with directory routes for direct linking and refresh. An allowlist verifies the generated pages, assets, and reviewed pilot files. It also checks canonical URLs, validates local paths, verifies pilot checksums, and enforces an 8 MiB output budget. Private files, stores, and unpublished runs live outside this artifact.
 

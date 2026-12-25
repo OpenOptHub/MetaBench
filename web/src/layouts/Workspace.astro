@@ -3,7 +3,7 @@ import Site from './Site.astro';
 import '../styles/research.css';
 const { title, description } = Astro.props as { title: string; description: string };
 ---
-<Site {title} {description} label={title} section="metabench">
+<Site {title} {description}>
   <header class="shell page-intro workspace-intro"><h1>{title}</h1><p>{description}</p></header>
   <div class="shell workspace"><slot /></div>
 </Site>

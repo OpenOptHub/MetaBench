@@ -1,4 +1,4 @@
-# OpenOptHub website
+# MetaBench website
 
 Astro generates directory-based static routes. React islands provide the research workspaces. TypeScript, Zod, TanStack Table, ECharts, Lucide, and shared CSS tokens cover data validation, tables, charting, icons, and light/dark themes. The comparison page loads ECharts separately when chart data is ready.
 
@@ -33,9 +33,9 @@ npm run test:e2e
 
 | Path | Responsibility |
 | --- | --- |
-| `src/pages/` | Organization and MetaBench routes, dataset file endpoints, sitemap, and robots |
+| `src/pages/` | MetaBench routes, legacy redirects, dataset file endpoints, sitemap, and robots |
 | `src/layouts/` | Shared metadata, navigation, and research page layout |
-| `src/components/` | Organization UI, preview, and research workspaces |
+| `src/components/` | Project UI, dashboard panels, and research workspaces |
 | `src/lib/` | Exporter models, network client, URL state, metric/ranking/statistics, and raw archive worker |
 | `src/styles/` | Design tokens, theme variants, and responsive components |
 | `public/brand/` | Original logos, favicon artwork, and social images |
@@ -52,7 +52,7 @@ Pass public build variables in the shell or through GitHub repository Actions va
 | Variable | Example or meaning |
 | --- | --- |
 | `PAGES_SITE` | Site origin, such as `https://openopthub.github.io` |
-| `PAGES_BASE` | Empty for an organization site, or `/MetaBench` for repository Pages |
+| `PAGES_BASE` | Empty for local development, or `/MetaBench` for repository Pages |
 | `PUBLIC_REPOSITORY_URL` | Repository link used by the site |
 | `PUBLIC_CATALOG_URL` | Full HTTPS URL of the externally hosted `releases.json` |
 | `PUBLIC_SUMMARY_BASE` | Optional summary mirror root containing `releases/` |
@@ -73,7 +73,7 @@ Run it from the repository root after building. For a subpath build, pass the ma
 
 Publish a release from the HPC engine after reviewing the exported files. The website derives options and coverage from manifests and indexes, so new implementations, suites, dimensions, and populations published under the schema appear automatically. For a new MEALPY or OPFUNU version, regenerate and verify the experiment manifest in the intended environment before scheduling or publishing.
 
-For a new independent OpenOptHub project, add its page and project entry, then add public routes to the sitemap. Project-specific navigation and data loading live outside the organization pages.
+Add a public research page to the navigation in `src/lib/site.ts` and the deployment allowlist in `scripts/verify-build.mjs`. The sitemap follows the project navigation.
 
 See the [deployment guide](../docs/deployment.md) for Pages configuration and the [benchmark guide](../hpc/README.md) for HPC execution.
 
@@ -83,4 +83,4 @@ The unit tests compare custom pilot rankings with the published boards and valid
 
 Trial-level Wilcoxon and Mann–Whitney tests, Holm-adjusted post hoc comparisons, and critical-difference diagrams are future work once their assumptions can be supported and validated. Violin plots need enough observations for a meaningful density estimate. The current comparison view provides published boxplots, histograms, and empirical CDFs.
 
-In local Chrome with Lighthouse 13.9.1 mobile simulation, the organization homepage, methodology, and comparison pages each scored 100 for performance, accessibility, best practices, and SEO. Cumulative layout shift was 0 on those runs. The comparison page loads the ECharts bundle on demand. The verified Pages artifact occupies about 2.2 MB with pilot data and 1.9 MB with an external catalog.
+The comparison page loads the ECharts bundle on demand. The deployment check limits the generated site to 8 MiB.

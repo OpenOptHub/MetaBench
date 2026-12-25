@@ -7,10 +7,14 @@ const directory = resolve(process.argv[2] ?? 'dist');
 const prefix = '/' + (process.env.PAGES_BASE ?? '').replace(/^\/+|\/+$/g, '');
 const base = prefix === '/' ? '/' : prefix + '/';
 const origin = new URL(process.env.PAGES_SITE || 'https://openopthub.github.io').origin;
-const paths = ['', 'projects/', 'about/', 'contribute/', 'metabench/',
-  ...['leaderboard', 'compare', 'algorithms', 'benchmarks', 'statistics', 'datasets', 'methodology', 'documentation']
-    .map(route => 'metabench/' + route + '/')];
+const paths = ['', 'leaderboard/', 'compare/', 'algorithms/', 'benchmarks/', 'statistics/', 'datasets/',
+  'methodology/', 'documentation/'];
+const redirects = new Map([
+  ...paths.map(path => ['metabench/' + path, origin + base + path]),
+  ...['projects/', 'about/', 'contribute/'].map(path => [path, 'https://openopthub.github.io/' + path]),
+]);
 const fixed = new Set([...paths.map(path => path + 'index.html'), '404.html', '.nojekyll', 'robots.txt', 'sitemap.xml',
+  ...[...redirects.keys()].map(path => path + 'index.html'),
   'brand/openopthub.svg', 'brand/openopthub-light.svg', 'brand/metabench.svg', 'brand/metabench-light.svg',
   'brand/social.svg', 'brand/social.png']);
 
@@ -57,10 +61,11 @@ for (const path of [...fixed, ...allowedData]) assert(all.has(path), 'Missing ar
 assert(size < 8 * 1024 * 1024, 'Static artifact exceeds the 8 MiB project size budget.');
 
 const sitemap = await readFile(join(directory, 'sitemap.xml'), 'utf8');
+assert.equal([...sitemap.matchAll(/<loc>/g)].length, paths.length, 'Unexpected number of sitemap entries');
 for (const path of paths) {
   const page = path + 'index.html';
   const markup = await readFile(join(directory, page), 'utf8');
-  assert(markup.includes('href="' + origin + base + path + '"'), 'Canonical path is incorrect in ' + page);
+  assert(markup.includes('rel="canonical" href="' + origin + base + path + '"'), 'Canonical path is incorrect in ' + page);
   assert(sitemap.includes('<loc>' + origin + base + path + '</loc>'), 'Route is missing from sitemap ' + path);
   for (const match of markup.matchAll(/\b(?:href|src)="(\/[^"]*)"/g)) {
     const target = new URL(match[1], origin).pathname;
@@ -68,5 +73,10 @@ for (const path of paths) {
     const file = target.slice(base.length) + (target.endsWith('/') ? 'index.html' : '');
     assert(all.has(file), 'Broken internal URL in ' + page + ' ' + match[1]);
   }
+}
+for (const [path, destination] of redirects) {
+  const markup = await readFile(join(directory, path, 'index.html'), 'utf8');
+  assert(markup.includes('rel="canonical" href="' + destination + '"'), 'Incorrect redirect target for ' + path);
+  assert(markup.includes('name="robots" content="noindex"'), 'Redirect can be indexed ' + path);
 }
 console.log('Verified ' + paths.length + ' canonical pages at ' + base + ', ' + all.size + ' files, ' + size + ' bytes.');
