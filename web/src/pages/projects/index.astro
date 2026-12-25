@@ -1,0 +1,27 @@
+---
+import Site from '../../layouts/Site.astro';
+import Brand from '../../components/Brand.astro';
+import Icon from '../../components/Icon.astro';
+import { project, route } from '../../lib/site';
+---
+<Site title="Research projects" label="Projects" description="Explore the research projects of OpenOptHub, starting with MetaBench, an open benchmark repository for metaheuristic optimization.">
+  <section class="shell page-intro">
+    <h1>Research projects</h1>
+    <p>OpenOptHub hosts independent projects that make optimization research easier to inspect, reproduce, and build on.</p>
+  </section>
+  <section class="shell section first-section">
+    <div class="feature-panel projects-feature">
+      <div class="feature-copy"><Brand brand="metabench" size={62} /><h2>MetaBench</h2>
+        <p class="feature-tagline">Open Benchmarking for Metaheuristic Optimization</p>
+        <p>Compare the empirical performance of MEALPY implementations using OPFUNU benchmarks and versioned experimental data.</p>
+        <div class="actions"><a class="button button-primary" href={project()}>Explore MetaBench <Icon name="arrow" size={17} /></a></div>
+      </div>
+      <div class="project-direct-links">
+        <a href={project('leaderboard/')}><Icon name="trophy" /> Leaderboard <Icon name="arrow" /></a>
+        <a href={project('datasets/')}><Icon name="database" /> Datasets <Icon name="arrow" /></a>
+        <a href={project('methodology/')}><Icon name="flask" /> Methodology <Icon name="arrow" /></a>
+      </div>
+    </div>
+    <p class="section-intro">Help develop the platform or the benchmark. <a class="text-link" href={route('contribute/')}>See ways to contribute <Icon name="arrow" size={15} /></a></p>
+  </section>
+</Site>

@@ -1,0 +1,11 @@
+---
+import { Activity, ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, BookOpen, Braces, ChartNoAxesCombined, CircleQuestionMark, CodeXml, Compass, Database, FlaskConical, GitFork, Globe, Grid2x2, Layers, Menu, Moon, Network, Pause, Play, Search, Sun, Target, Trophy, X } from '@lucide/astro';
+const icons = { activity: Activity, arrow: ArrowRight, external: ArrowUpRight, down: ArrowDown, branch: ArrowDownRight, book: BookOpen,
+  brackets: Braces, chart: ChartNoAxesCombined, help: CircleQuestionMark, code: CodeXml, compass: Compass, database: Database, flask: FlaskConical,
+  fork: GitFork, globe: Globe, grid: Grid2x2, layers: Layers, menu: Menu, moon: Moon, network: Network, pause: Pause,
+  play: Play, search: Search, sun: Sun, target: Target, trophy: Trophy, statistics: Activity, x: X };
+interface Props { name: keyof typeof icons; size?: number; }
+const { name, size = 18 } = Astro.props;
+const Symbol = icons[name];
+---
+<Symbol size={size} stroke-width={1.7} aria-hidden="true" />

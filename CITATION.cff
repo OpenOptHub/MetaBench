@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: Cite this software and record the immutable dataset release used in your analysis.
+title: "MetaBench: Open Benchmarking for Metaheuristic Optimization"
+authors:
+  - name: OpenOptHub
+type: software
+repository-code: https://github.com/OpenOptHub/MetaBench
+license: MIT
+keywords:
+  - metaheuristic optimization
+  - reproducible benchmarks
+  - MEALPY
+  - OPFUNU

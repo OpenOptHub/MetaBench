@@ -1,0 +1,7 @@
+---
+import Workspace from '../../../layouts/Workspace.astro';
+import Datasets from '../../../components/research/Datasets';
+---
+<Workspace title="Dataset releases" description="Browse immutable experiment snapshots, download results, and inspect implementation and runtime provenance.">
+  <Datasets client:load />
+</Workspace>

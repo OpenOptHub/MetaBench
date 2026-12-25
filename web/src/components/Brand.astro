@@ -1,0 +1,9 @@
+---
+import { route } from '../lib/site';
+interface Props { brand?: 'openopthub' | 'metabench'; size?: number; }
+const { brand = 'openopthub', size = 38 } = Astro.props;
+---
+<span class="brand-mark" style={'--mark-size:' + size + 'px'} aria-hidden="true">
+  <img class="brand-dark" src={route('brand/' + brand + '.svg')} alt="" width={size} height={size} />
+  <img class="brand-light" src={route('brand/' + brand + '-light.svg')} alt="" width={size} height={size} />
+</span>

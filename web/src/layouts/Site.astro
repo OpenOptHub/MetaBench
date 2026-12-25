@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import interfaceFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Brand from '../components/Brand.astro';
+import Icon from '../components/Icon.astro';
+import Search from '../components/Search.astro';
+import { catalog, mainNav, project, projectNav, repository, route } from '../lib/site';
+interface Props {
+  title: string;
+  description: string;
+  section?: 'metabench';
+  label?: string;
+  noindex?: boolean;
+}
+const { title, description, section, label, noindex } = Astro.props;
+const path = Astro.url.pathname;
+const pageTitle = title === 'OpenOptHub' ? 'OpenOptHub — Open Optimization Hub' : title + (section && title !== 'MetaBench' ? ' · MetaBench' : '') + ' | OpenOptHub';
+const canonical = new URL(path, Astro.site);
+const og = new URL(route('brand/social.png'), Astro.site);
+const organization = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: 'OpenOptHub', alternateName: 'Open Optimization Hub',
+  url: new URL(route(), Astro.site).href, logo: new URL(route('brand/openopthub.svg'), Astro.site).href,
+};
+const structured = section ? { '@context': 'https://schema.org', '@type': 'ResearchProject', name: 'MetaBench',
+  url: new URL(project(), Astro.site).href, description: 'Open benchmarking for MEALPY metaheuristics on OPFUNU functions.',
+  parentOrganization: organization,
+} : organization;
+---
+<!doctype html>
+<html lang="en" data-theme="dark" data-catalog={catalog}
+  data-summaries={import.meta.env.PUBLIC_SUMMARY_BASE}
+  data-convergence={import.meta.env.PUBLIC_CONVERGENCE_BASE} data-raw={import.meta.env.PUBLIC_RAW_BASE}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0d131e" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={interfaceFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="icon" type="image/svg+xml" href={route('brand/openopthub.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenOptHub" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:alt" content="OpenOptHub and MetaBench over an illustrative optimization landscape" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structured)} />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('openopthub-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="shell site-nav">
+        <a href={route()} class="wordmark"><Brand size={36} /><span>OpenOptHub</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          {mainNav.map(item => <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.title}</a>)}
+        </nav>
+        <div class="nav-actions">
+          <Search />
+          <a class="icon-button repository-link" href={repository} aria-label="GitHub repository" title="GitHub repository"><Icon name="code" /></a>
+          <button type="button" class="icon-button theme-toggle" aria-label="Switch to light theme" data-theme-toggle>
+            <span class="theme-dark-icon"><Icon name="sun" /></span><span class="theme-light-icon"><Icon name="moon" /></span>
+          </button>
+          <details class="mobile-nav">
+            <summary class="icon-button" aria-label="Site navigation"><Icon name="menu" /></summary>
+            <nav aria-label="Mobile main navigation">{mainNav.map(item => <a href={item.href}>{item.title}</a>)}
+              <a href={project()}>MetaBench</a><a href={repository}>GitHub <Icon name="external" size={14} /></a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    {section === 'metabench' && (
+      <div class="project-nav">
+        <div class="shell project-nav-inner">
+          <a class="project-wordmark" href={project()}><Brand brand="metabench" size={29} /> MetaBench</a>
+          <nav aria-label="MetaBench navigation">
+            {projectNav.map(item => <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.title}</a>)}
+          </nav>
+        </div>
+      </div>
+    )}
+    <main id="content">
+      {label && <div class="shell breadcrumbs" aria-label="Breadcrumb"><a href={route()}>OpenOptHub</a><span aria-hidden="true">/</span>
+        {section === 'metabench' && label !== 'MetaBench' && <><a href={project()}>MetaBench</a><span aria-hidden="true">/</span></>}
+        <span aria-current="page">{label}</span>
+      </div>}
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div><a href={route()} class="wordmark"><Brand size={34} /><span>OpenOptHub</span></a>
+            <p>Advancing optimization through open science.</p>
+          </div>
+          <div><h2>Research</h2><a href={project()}>MetaBench</a><a href={project('datasets/')}>Datasets</a><a href={project('methodology/')}>Methodology</a></div>
+          <div><h2>Community</h2><a href={route('contribute/')}>Contribute</a><a href={repository}>GitHub <Icon name="external" size={13} /></a><a href={repository + '/issues'}>Issues <Icon name="external" size={13} /></a></div>
+          <div><h2>Resources</h2><a href={project('documentation/')}>Documentation</a><a href={project('documentation/#citation')}>Citation</a><a href={route('about/')}>About</a></div>
+        </div>
+        <div class="footer-bottom"><span>Open Optimization Hub</span><a href={repository + '/blob/main/LICENSE'}>MIT License <Icon name="external" size={13} /></a></div>
+      </div>
+    </footer>
+    <script>
+      const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      function syncTheme() {
+        themeButton?.setAttribute('aria-label', document.documentElement.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      syncTheme();
+      themeButton?.addEventListener('click', () => {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        try { localStorage.setItem('openopthub-theme', theme); } catch {}
+        syncTheme();
+      });
+    </script>
+  </body>
+</html>

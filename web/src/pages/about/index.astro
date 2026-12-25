@@ -1,0 +1,25 @@
+---
+import Site from '../../layouts/Site.astro';
+import Ecosystem from '../../components/Ecosystem.astro';
+import Icon from '../../components/Icon.astro';
+import { project, route } from '../../lib/site';
+---
+<Site title="About" label="About" description="The mission and research principles behind Open Optimization Hub and its flagship project MetaBench.">
+  <section class="shell page-intro">
+    <div class="eyebrow"><span class="eyebrow-mark"></span> Open Optimization Hub</div>
+    <h1>Optimization as<br /> <em>open science.</em></h1>
+    <p>OpenOptHub brings together open algorithms, reproducible experiments, scientific datasets, and interactive research tools.</p>
+  </section>
+  <section class="shell content-grid section first-section">
+    <article class="prose">
+      <h2>Our purpose</h2>
+      <p>Empirical comparisons are useful when researchers can inspect what was measured, reproduce the setup, and understand the gaps. OpenOptHub builds tools that make these steps possible.</p>
+      <h2>Our first project</h2>
+      <p>MetaBench studies metaheuristic implementations from MEALPY on OPFUNU benchmark functions. It publishes immutable data snapshots and records the code, configuration, and evaluation protocol behind each trial.</p>
+      <h2>How we work</h2>
+      <p>We document methods and limitations, report unsuccessful and missing trials, and make datasets available for independent analysis. Contributions and issue reports help improve the experimental record.</p>
+      <a class="text-link" href={route('contribute/')}>Contribute to OpenOptHub <Icon name="arrow" size={16} /></a>
+    </article>
+    <aside><Ecosystem /><a href={project('methodology/')} class="aside-link">MetaBench methodology <Icon name="arrow" size={16} /></a></aside>
+  </section>
+</Site>

@@ -1,0 +1,48 @@
+{
+  "dependencies": {
+    "@astrojs/react": "7.1.11",
+    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource-variable/jetbrains-mono": "6.0.0",
+    "@fontsource-variable/space-grotesk": "6.0.0",
+    "@lucide/astro": "1.96.0",
+    "@tanstack/react-table": "8.21.3",
+    "astro": "7.5.3",
+    "echarts": "6.1.0",
+    "lucide-react": "1.96.0",
+    "oxc-transform-react": "0.156.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "name": "metabench-web",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "verify": "node scripts/verify-build.mjs"
+  },
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
+  },
+  "private": true
+}

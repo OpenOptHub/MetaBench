@@ -1,4 +1,4 @@
-# OpenOptBench HPC runner
+# MetaBench HPC runner
 
 This directory contains everything needed to run the benchmark on an HPC
 cluster. The runner discovers MEALPY optimizers and OPFUNU functions, executes
@@ -9,7 +9,7 @@ and exports versioned datasets for analysis and the website.
 
 | File | Role |
 |---|---|
-| [`benchmark.py`](benchmark.py) and [`run.slurm`](run.slurm) | Command-line interface and MeluXina batch entry point |
+| [`benchmark.py`](benchmark.py) and local `run.slurm` | Command-line interface and MeluXina batch entry point |
 | [`manifest.py`](manifest.py) and [`protocols.json`](protocols.json) | Workload discovery, suite rules, and experiment manifests |
 | [`execution.py`](execution.py) and [`runner.py`](runner.py) | Individual trials, FE accounting, and parallel scheduling |
 | [`runtime.py`](runtime.py) and [`identity.py`](identity.py) | Runtime setup, implementation discovery, and trial identity |
@@ -20,11 +20,13 @@ and exports versioned datasets for analysis and the website.
 
 Copy this directory to the cluster and run the commands below from inside it.
 Use Python 3.12 with the versions pinned in [`requirements.txt`](requirements.txt).
-A dedicated Conda environment with Python 3.12 is also suitable.
+Use the Conda environment selected in your local `run.slurm`.
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
+source /path/to/miniconda3/etc/profile.d/conda.sh
+conda activate pve_mealpy
+unset PYTHONPATH
+python --version
 python -m pip install -r requirements.txt
 python -m pip check
 python -m pip freeze > environment.lock.txt
@@ -86,10 +88,11 @@ python benchmark.py run --manifest manifests/smoke.json \
 
 ## Submit and resume on MeluXina
 
-[`run.slurm`](run.slurm) requests one node in the `cpu` partition, QoS
-`default`, 128 cores, and a 48-hour walltime. Submit from this directory
-with the benchmark environment active. Set `MELUXINA_ACCOUNT` to your
-project account. [MeluXina Slurm QoS](https://docs.lxp.lu/include/slurm_qos/)
+The local `run.slurm` activates Conda inside the job and requests one CPU
+node, QoS `default`, 128 cores, and a 48-hour walltime. It is kept out of
+Git because it contains cluster-specific settings. Submit from this
+directory and set `MELUXINA_ACCOUNT` to your project account.
+[MeluXina Slurm QoS](https://docs.lxp.lu/include/slurm_qos/)
 
 ```bash
 MELUXINA_ACCOUNT='YOUR_PROJECT_ACCOUNT'

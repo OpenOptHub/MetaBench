@@ -1,0 +1,41 @@
+---
+import Site from '../../../layouts/Site.astro';
+import { project, repository } from '../../../lib/site';
+const citation = '@misc{metabench,\n  title = {MetaBench: Open Benchmarking for Metaheuristic Optimization},\n  author = {{OpenOptHub}},\n  url = {' + repository + '},\n  note = {Dataset release: replace with the release identifier used}\n}';
+---
+<Site title="Documentation" label="Documentation" section="metabench" description="Find, cite, and reproduce MetaBench datasets. Learn how to read release files and validate an export.">
+  <header class="shell page-intro"><h1>Documentation</h1><p>Download, verify, cite, and reproduce a MetaBench release.</p></header>
+  <div class="shell content-grid section first-section">
+    <article class="prose">
+      <h2 id="start">Find an experiment</h2>
+      <ol>
+        <li>Choose an immutable snapshot in <a href={project('datasets/')}>Dataset releases</a> and record its release ID.</li>
+        <li>Open the <a href={project('leaderboard/')}>leaderboard</a> or <a href={project('compare/')}>comparison workspace</a>. Select suite, dimension, population, and functions.</li>
+        <li>For reproduction, download the manifest and provenance. Download the group-level gzip CSV when you need individual trial records.</li>
+      </ol>
+      <h2 id="files">Read release files</h2>
+      <ul>
+        <li><code>releases.json</code> points to immutable releases and declares the latest release.</li>
+        <li><code>index.json</code> describes configuration groups, coverage, and available files.</li>
+        <li><code>manifest.json</code> fixes the parameter, implementation, and function definitions.</li>
+        <li><code>summary.json</code> and <code>convergence.json</code> contain successful-run statistics and FE-based aggregate traces.</li>
+        <li><code>runs.csv.gz</code> contains trial-level outcomes, provenance, and JSON-encoded convergence and target records.</li>
+        <li><code>provenance.json</code> and <code>SHA256SUMS</code> identify source environments and snapshot bytes.</li>
+      </ul>
+      <h2 id="verify">Verify a release</h2>
+      <p>Keep the original file tree after downloading a snapshot. Check the checksums, then run the exporter’s structural and raw-trial verifier from the repository root.</p>
+      <pre><code>cd /path/to/release
+sha256sum -c SHA256SUMS
+cd /path/to/MetaBench
+python hpc/verify_export.py /path/to/release --deep</code></pre>
+      <p>See the <a href={repository + '/blob/main/hpc/README.md'}>HPC guide</a> for environment setup, planning, and publication. See the <a href={repository + '/blob/main/web/README.md'}>website guide</a> for deployment and data mirrors.</p>
+      <h2 id="citation">Citation</h2>
+      <p>Cite the MetaBench software and name the dataset release, manifest ID, and experimental configuration used. If a release supplies a DOI, cite that DOI with the release ID. Cite the MEALPY and OPFUNU versions and the applicable CEC definitions using their upstream citation guidance.</p>
+      <pre><code>{citation}</code></pre>
+      <p><a href={repository + '/blob/main/CITATION.cff'}>Software citation metadata</a> · <a href={project('datasets/')}>Release identifiers and provenance</a></p>
+    </article>
+    <nav class="toc" aria-label="On this page">
+      <a href="#start">Find an experiment</a><a href="#files">Read release files</a><a href="#verify">Verify a release</a><a href="#citation">Citation</a>
+    </nav>
+  </div>
+</Site>

@@ -1,0 +1,7 @@
+---
+import Workspace from '../../../layouts/Workspace.astro';
+import Catalogs from '../../../components/research/Catalogs';
+---
+<Workspace title="Benchmark explorer" description="Inspect the CEC suites, OPFUNU functions, evaluation budgets, and search bounds represented in a release.">
+  <Catalogs client:load kind="benchmarks" />
+</Workspace>

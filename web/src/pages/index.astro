@@ -1,0 +1,85 @@
+---
+import Site from '../layouts/Site.astro';
+import '../styles/research.css';
+import Brand from '../components/Brand.astro';
+import Icon from '../components/Icon.astro';
+import Landscape from '../components/Landscape.astro';
+import Ecosystem from '../components/Ecosystem.astro';
+import Preview from '../components/Preview';
+import { latestPilot } from '../lib/static-data';
+import { releaseCoverage, int, withQuery } from '../lib/config';
+import { project, repository, route } from '../lib/site';
+const pilot = latestPilot();
+const coverage = pilot && releaseCoverage(pilot.index, pilot.manifest);
+const principles = [
+  { icon: 'globe', title: 'Open by design', description: 'Inspect the code, download the data, and reuse results in your research.' },
+  { icon: 'flask', title: 'Reproducible experiments', description: 'Trace each result to an immutable release, an exact implementation, and a recorded protocol.' },
+  { icon: 'target', title: 'Fair comparisons', description: 'Compare like-for-like evaluation budgets and see where a cohort has incomplete coverage.' },
+] as const;
+---
+<Site title="OpenOptHub" description="Open Optimization Hub brings together open algorithms, reproducible experiments, versioned datasets, and tools for optimization research.">
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-mark"></span> Open Optimization Hub</div>
+        <h1>Advancing<br class="hero-break" /> optimization<br class="hero-break" /> through <br class="hero-mobile-break" /><em>open science.</em></h1>
+        <p>Open algorithms, reproducible experiments, and scientific datasets. Explore how optimization methods perform under transparent, comparable conditions.</p>
+        <div class="actions">
+          <a class="button button-primary" href={project()}>Explore MetaBench <Icon name="arrow" size={18} /></a>
+          <a class="button button-secondary" href={repository}>View on GitHub <Icon name="external" size={17} /></a>
+        </div>
+      </div>
+      <Landscape />
+    </div>
+  </section>
+  {coverage && pilot && <section class="coverage-strip" aria-label="Latest pilot dataset coverage">
+    <div class="shell coverage-inner">
+      <a class="release-id" href={withQuery(project('datasets/'), { release: pilot.entry.release_id })}>
+        <span class="tile-icon"><Icon name="database" size={20} /></span>
+        <span><small>Latest pilot release</small><strong>{pilot.entry.release_id}</strong></span>
+        <Icon name="external" size={15} />
+      </a>
+      <div><strong>{coverage.algorithms === undefined ? 'N/A' : int.format(coverage.algorithms)}</strong><span>MEALPY implementations</span></div>
+      <div><strong>{int.format(coverage.functions)}</strong><span>Benchmark functions</span></div>
+      <div><strong>{int.format(coverage.successful)}</strong><span>Successful trials</span></div>
+    </div>
+  </section>}
+  <section class="shell section">
+    <div class="section-heading"><span class="eyebrow"><span class="eyebrow-mark violet"></span> Featured project</span>
+      <a class="text-link" href={route('projects/')}>All projects <Icon name="arrow" size={16} /></a>
+    </div>
+    <div class="feature-panel">
+      <div class="feature-copy">
+        <Brand brand="metabench" size={54} />
+        <h2>MetaBench</h2>
+        <p class="feature-tagline">Benchmark. Compare. Discover.</p>
+        <p>Analyze MEALPY metaheuristics on OPFUNU benchmark functions using published runs, function-evaluation curves, and reproducible rankings.</p>
+        <div class="actions"><a class="button button-secondary" href={project()}>Open MetaBench <Icon name="arrow" size={17} /></a></div>
+      </div>
+      <div class="feature-data"><Preview client:visible={{ rootMargin: '220px' }} compact /></div>
+    </div>
+  </section>
+  <section class="section ecosystem-section">
+    <div class="shell ecosystem-grid">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-mark"></span> Research ecosystem</div>
+        <h2>From implementations<br /> to evidence.</h2>
+        <p class="section-intro">MetaBench connects algorithms and benchmark problems to the experimental record behind every comparison.</p>
+      </div>
+      <Ecosystem />
+    </div>
+  </section>
+  <section class="shell section">
+    <div class="section-heading"><h2>Research principles</h2><a class="text-link" href={project('methodology/')}>Read the methodology <Icon name="arrow" size={16} /></a></div>
+    <div class="principle-grid">
+      {principles.map(({ icon, title, description }) => <article><span class="tile-icon"><Icon name={icon} size={22} /></span><h3>{title}</h3><p>{description}</p></article>)}
+    </div>
+  </section>
+  <section class="shell section community-section">
+    <div class="community-banner">
+      <div><h2>Build with OpenOptHub</h2><p>Report an issue, improve the documentation, or contribute to a reproducible benchmark.</p></div>
+      <div class="actions"><a class="button button-primary" href={route('contribute/')}>Contribute <Icon name="arrow" size={17} /></a>
+        <a class="button button-secondary" href={project('documentation/#citation')}>Cite MetaBench</a></div>
+    </div>
+  </section>
+</Site>

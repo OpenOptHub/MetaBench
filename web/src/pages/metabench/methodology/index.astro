@@ -1,0 +1,47 @@
+---
+import Site from '../../../layouts/Site.astro';
+import { project, repository } from '../../../lib/site';
+import policies from '../../../../../hpc/protocols.json';
+const links = [
+  ['scope', 'Scope'], ['protocols', 'Experimental protocols'], ['evaluation', 'FE and termination'],
+  ['metrics', 'Metrics and eligibility'], ['ranking', 'Ranking and statistics'], ['identity', 'Identity and reproducibility'],
+  ['limitations', 'Limitations'],
+];
+---
+<Site title="Methodology" label="Methodology" section="metabench" description="MetaBench scope, evaluation budgets, ranking methods, statistical assumptions, and release reproducibility.">
+  <header class="shell page-intro"><h1>Methodology</h1><p>The experimental design, evaluation rules, and scientific assumptions behind published MetaBench data.</p></header>
+  <div class="shell content-grid section first-section">
+    <article class="prose">
+      <h2 id="scope">Scope</h2>
+      <p>MetaBench (Metaheuristic Benchmark) evaluates metaheuristic optimizers implemented in MEALPY on CEC benchmark functions implemented in OPFUNU. Measurements apply to the specific classes, numerical environment, constructor configurations, and protocols recorded in the release.</p>
+      <h2 id="protocols">Experimental protocols</h2>
+      <p>Each group specifies a suite, function, dimension, optional instance, and population. The runner probes the constructor and records an unsupported configuration if construction fails or changes the requested population. Cases can be unavailable at specific dimensions.</p>
+      <p>The manifest records independent repeat counts, population sizes, and the base seed. A trial seed is derived with NumPy SeedSequence from the base seed, repeat index, and instance or zero. The same seed ID across implementations does not establish a paired trial design for inferential tests.</p>
+      <details>
+        <summary>Suite protocol registry</summary>
+        <ul>{Object.entries(policies).map(([suite, rule]) => <li><a href={rule.source}>{suite.toUpperCase()}</a> · {rule.repeats} reference repeats. {'note' in rule && rule.note}</li>)}</ul>
+      </details>
+      <p>Reference protocols and project settings are tracked in <a href={repository + '/blob/main/hpc/protocols.json'}>protocols.json</a>. A release may use a pilot cap and different repeat counts. The CEC2019 FE cap is a configurable project convention. The CEC2021 implementation uses OPFUNU’s default transformation. Project rankings use the metric scope in the manifest.</p>
+      <h2 id="evaluation">Function evaluations and termination</h2>
+      <p>A function evaluation (FE) is a call to the objective. Each trial counts evaluations under its exact FE cap and records best-so-far fitness at the exported FE checkpoints. On a configured target stop, the final value can be carried forward for plotting, with the original stop FE in the raw trial record.</p>
+      <p>Reaching the exact cap or meeting the specified early-stop target yields <code>ok</code>. Early optimizer return without either condition yields <code>incomplete_budget</code>. Exceptions and timeouts are recorded as separate trial outcomes. Pending repeats and unsupported populations contribute no performance values.</p>
+      <h2 id="metrics">Metrics and eligibility</h2>
+      <ul>
+        <li><strong>Fitness.</strong> The minimization objective. Best, worst, mean, median, quartiles, and sample standard deviation summarize successful trials.</li>
+        <li><strong>Error.</strong> Signed error subtracts the known optimum. Absolute error uses its magnitude. Reported error rounds values within the exporter’s tolerance to zero and suppresses materially negative errors.</li>
+        <li><strong>Runtime and targets.</strong> Wall time is elapsed time. Actual FE reflects termination. Target hit rate divides hits by successful trials when an optimum is known. ERT sums FE-to-target for hits and actual FE for misses among successful trials, then divides by the number of hits. With no hits, ERT is unavailable.</li>
+        <li><strong>Eligibility.</strong> A project ranking requires every expected repeat to succeed, an eligible single-objective metric scope, and no negative-error flag. Numeric values from partial groups remain inspectable as descriptive results.</li>
+      </ul>
+      <h2 id="ranking">Ranking and statistics</h2>
+      <p>Published suite leaderboards use mean fitness in the intersection of eligible implementations across the selected release’s function blocks. Published single-function summaries also provide median-fitness ranks. Exact ties receive the average of their occupied ranks.</p>
+      <p>Custom rankings recompute ranks on the chosen implementations and functions. For multiple functions, a block is included only when every selected algorithm has an eligible finite value. The average of the within-block ranks is ranked again. For a single function, excluded implementations are reported individually.</p>
+      <p>The statistics workspace analyzes function-level scores. It reports average ranks, Kendall’s W, and win/tie/loss counts. Friedman and Iman–Davenport p-values require a sufficient number of independent matched blocks and an explicit independence assessment. Their approximations and null hypothesis are shown in the workspace. Baseline comparisons are descriptive.</p>
+      <h2 id="identity">Identity and reproducibility</h2>
+      <p>The runner hashes implementation sources and support data, the effective model configuration, the evaluation protocol, and the numerical environment. Stable trial identities support incremental benchmarking and resume. Changing an execution input can require a new trial. Adding repeats can reuse eligible existing trials.</p>
+      <p>Published releases are immutable and include an index, manifest, runtime provenance, and SHA‑256 checksums. The canonical archive records source manifest IDs and executed library versions for reused trials. Follow the <a href={project('documentation/#verify')}>verification guide</a> to inspect a release.</p>
+      <h2 id="limitations">Limitations</h2>
+      <p>Bundled pilots cover a small part of the planned benchmark. Runtimes depend on hardware and execution environment. Project scores should be interpreted alongside release coverage, settings, and function scope. The homepage illustration depicts a procedural surface. The catalog reports OPFUNU metadata for shifted, rotated, and high-dimensional functions.</p>
+    </article>
+    <nav class="toc" aria-label="On this page">{links.map(([id, label]) => <a href={'#' + id}>{label}</a>)}</nav>
+  </div>
+</Site>

@@ -1,4 +1,4 @@
-"""Serve the OpenOptBench website and published dataset files over HTTP."""
+"""Serve the built OpenOptHub website and published dataset files over HTTP."""
 
 import argparse
 from functools import partial
@@ -32,9 +32,10 @@ def public_file(root, parts):
 
 
 class RequestHandler(BaseHTTPRequestHandler):
-    def __init__(self, *args, data_root, web_root, **kwargs):
+    def __init__(self, *args, data_root, web_root, base, **kwargs):
         self.data_root = data_root
         self.web_root = web_root
+        self.base = base
         super().__init__(*args, **kwargs)
 
     def do_GET(self):
@@ -56,7 +57,15 @@ class RequestHandler(BaseHTTPRequestHandler):
                 self.wfile.write(body)
             return
 
-        parts = path[1:].split("/") if path != "/" else ["index.html"]
+        if self.base:
+            if not path.startswith(self.base + "/"):
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            path = path[len(self.base):]
+        relative_path = path[1:]
+        if path.endswith("/"):
+            relative_path += "index.html"
+        parts = relative_path.split("/")
         if not path.startswith("/") or any(
             not part or part.startswith(".") or "\\" in part or "\x00" in part
             for part in parts
@@ -126,15 +135,22 @@ def main():
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--data-root", type=Path, default=ROOT / "example-public-data")
+    parser.add_argument("--web-root", type=Path, default=ROOT / "dist")
+    parser.add_argument("--base", default="", help="Repository path used for the built site")
     args = parser.parse_args()
     data_root = args.data_root.resolve()
-    web_root = (ROOT / "public").resolve()
+    web_root = args.web_root.resolve()
+    base = "/" + args.base.strip("/") if args.base.strip("/") else ""
+    if base and not re.fullmatch(r"/[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*", base):
+        parser.error("--base must be a URL path such as /MetaBench")
+    if public_file(web_root, ["index.html"]) is None:
+        parser.error(f"Build the website first. Missing index.html in {web_root}")
     if data_root.is_relative_to(web_root) or web_root.is_relative_to(data_root):
         parser.error("Dataset and website roots must be separate")
     if public_file(data_root, ["releases.json"]) is None:
         parser.error(f"Missing release catalog: {data_root / 'releases.json'}")
 
-    handler = partial(RequestHandler, data_root=data_root, web_root=web_root)
+    handler = partial(RequestHandler, data_root=data_root, web_root=web_root, base=base)
     with ThreadingHTTPServer((args.host, args.port), handler) as server:
         host, port = server.server_address
         print(f"Serving {data_root} at http://{host}:{port}", flush=True)

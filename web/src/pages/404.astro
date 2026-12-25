@@ -1,0 +1,10 @@
+---
+import Site from '../layouts/Site.astro';
+import { project, route } from '../lib/site';
+---
+<Site title="Page unavailable" description="This OpenOptHub page could not be found." noindex>
+  <section class="shell page-intro">
+    <h1>Page unavailable</h1><p>Use the site navigation or search to find a page or dataset.</p>
+    <div class="actions"><a class="button button-primary" href={route()}>OpenOptHub home</a><a class="button button-secondary" href={project()}>MetaBench</a></div>
+  </section>
+</Site>

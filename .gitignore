@@ -4,7 +4,32 @@ __pycache__/
 *$py.class
 private/
 hpc/run.slurm
-web/example-public-data/
+# Only these reviewed example snapshots are part of the repository.
+/web/example-public-data/*
+!/web/example-public-data/releases.json
+!/web/example-public-data/releases/
+/web/example-public-data/releases/*
+!/web/example-public-data/releases/pilot-001/
+!/web/example-public-data/releases/pilot-002/
+/web/example-public-data/releases/pilot-00[12]/**
+!/web/example-public-data/releases/pilot-00[12]/**/
+!/web/example-public-data/releases/pilot-00[12]/index.json
+!/web/example-public-data/releases/pilot-00[12]/manifest.json
+!/web/example-public-data/releases/pilot-00[12]/provenance.json
+!/web/example-public-data/releases/pilot-00[12]/leaderboards.json
+!/web/example-public-data/releases/pilot-00[12]/SHA256SUMS
+!/web/example-public-data/releases/pilot-00[12]/cec2022/d0010/f0[12]/p0030/summary.json
+!/web/example-public-data/releases/pilot-00[12]/cec2022/d0010/f0[12]/p0030/convergence.json
+!/web/example-public-data/releases/pilot-00[12]/cec2022/d0010/f0[12]/p0030/runs.csv.gz
+node_modules/
+.astro/
+playwright-report/
+test-results/
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
 # C extensions
 *.so
 
@@ -17,6 +42,7 @@ downloads/
 eggs/
 .eggs/
 lib/
+!/web/src/lib/
 lib64/
 parts/
 sdist/
@@ -217,7 +243,7 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
-# Local OpenOptBench runtime output
+# Local MetaBench runtime output
 /results-*/
 /public-data*/
 /hpc/manifests/
